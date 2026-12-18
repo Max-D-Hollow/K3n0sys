@@ -1,0 +1,77 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Node / web
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Runtime / local state
+*.log
+*.pid
+.kenosys/
+runtime.json
+
+# Local configuration and secrets (NUNCA subir)
+.env
+.env.*
+!.env.example
+config.toml
+*.local.toml
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.secret
+*.secrets
+secrets.json
+secrets.toml
+secrets.yaml
+secrets.yml
+credentials.json
+credentials.toml
+credentials.yaml
+credentials.yml
+*token*.json
+*token*.txt
+*.kube/config
+.npmrc
+.pypirc
+
+# Local DB / dumps
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql
+
+# Informes/notas locales (pueden contener datos sensibles)
+Caso_*.md
+Tarea.md
+copy.md
+
+# Nested alien project
+Watson/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

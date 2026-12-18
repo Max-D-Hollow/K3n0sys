@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kenosys"
+version = "0.1.0"
+description = "Kenosys — local-first offensive security workbench with opencode as the agent engine"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.14",
+  "httpx[socks]>=0.27",
+  "pydantic>=2.9",
+  "python-multipart>=0.0.12",
+  "tomli-w>=1.0",
+]
+
+[project.optional-dependencies]
+proxy = [
+  "mitmproxy>=11.0",
+]
+test = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.24",
+]
+
+[project.scripts]
+kenosys = "kenosys.cli:main"
+kns = "kenosys.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["kenosys*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+markers = [
+  "e2e: end-to-end checks that exercise the running API",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
